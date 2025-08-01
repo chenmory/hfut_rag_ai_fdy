@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/query.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "api/query.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "api/query.py"
+    }
+  ],
+  "env": {
+    "PYTHONPATH": "."
+  }
+} 
